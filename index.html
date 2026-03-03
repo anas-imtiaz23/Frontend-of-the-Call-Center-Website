@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artist Media | Call Center Careers</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #1e40af;
+            --accent: #f59e0b;
+            --dark: #1f2937;
+            --light: #f3f4f6;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--dark);
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--dark);
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            margin-left: 2rem;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .btn-apply {
+            background: var(--primary);
+            color: var(--white) !important;
+            padding: 0.5rem 1.5rem;
+            border-radius: 5px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(30, 64, 175, 0.8), rgba(30, 64, 175, 0.8)), url('https://images.unsplash.com/photo-1556745757-8d76bdb6984b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+
+        .hero-btn {
+            background: var(--accent);
+            color: var(--dark);
+            padding: 1rem 2rem;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-3px);
+            background: #d97706;
+        }
+
+        /* Features */
+        .features {
+            padding: 4rem 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            background: var(--light);
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .feature-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        /* Jobs Section */
+        .section-title {
+            text-align: center;
+            margin: 4rem 0 2rem;
+            font-size: 2.5rem;
+            color: var(--dark);
+        }
+
+        .jobs {
+            padding: 0 5% 4rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .job-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 1.5rem;
+            transition: 0.3s;
+        }
+
+        .job-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        }
+
+        .job-card h3 {
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .job-details {
+            color: #6b7280;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Interview/Apply Section - FIXED */
+        .interview-section {
+            background: var(--dark);
+            color: var(--white);
+            padding: 4rem 5%;
+        }
+
+        .form-container {
+            background: var(--white);
+            color: var(--dark);
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 2rem;
+            border-radius: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        /* FIXED: The two lines below were the only problem */
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;  /* Fixed: was margin.5rem */
+            font-weight: 600;        /* Fixed: was font-weight:-bottom: 0 600 */
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #d1d5db;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: var(--primary);
+            color: var(--white);
+            padding: 1rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: var(--secondary);
+        }
+
+        /* Footer */
+        footer {
+            background: #111827;
+            color: #9ca3af;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            nav { flex-direction: column; gap: 1rem; }
+            .nav-links { display: flex; flex-wrap: wrap; justify-content: center; }
+            .nav-links a { margin: 0 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Artist<span>Media</span></div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#jobs">Open Positions</a>
+            <a href="#interview" class="btn-apply">Book Interview</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <h1>Build Your Career at Artist Media</h1>
+        <p>Join the fastest growing call center in the region. We are looking for energetic individuals to represent top brands.</p>
+        <a href="#interview" class="hero-btn">Schedule Interview Now</a>
+    </section>
+
+    <!-- Why Join Us -->
+    <section id="about" class="features">
+        <div class="feature-card">
+            <i class="fas fa-money-bill-wave"></i>
+            <h3>Competitive Salary</h3>
+            <p>Weekly incentives and performance bonuses.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-users"></i>
+            <h3>Friendly Environment</h3>
+            <p>Team building events and positive atmosphere.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-clock"></i>
+            <h3>Flexible Shifts</h3>
+            <p>Morning, Evening, and Night shifts available.</p>
+        </div>
+    </section>
+
+    <!-- Job Openings -->
+    <h2 id="jobs" class="section-title">Current Openings</h2>
+    <section class="jobs">
+        <!-- Job 1 -->
+        <div class="job-card">
+            <h3>Customer Service Representative</h3>
+            <p class="job-details"><i class="fas fa-map-marker-alt"></i> Remote / On-Site | <i class="fas fa-clock"></i> Full Time</p>
+            <p>Handle incoming customer inquiries via phone and email. Resolve complaints and provide accurate information.</p>
+            <br>
+            <a href="#interview" style="color: var(--primary); font-weight: bold;">Apply Now &rarr;</a>
+        </div>
+
+        <!-- Job 2 -->
+        <div class="job-card">
+            <h3>Technical Support Agent</h3>
+            <p class="job-details"><i class="fas fa-map-marker-alt"></i> On-Site Only | <i class="fas fa-clock"></i> Full Time</p>
+            <p>Troubleshoot software and hardware issues for clients. Must have basic IT knowledge.</p>
+            <br>
+            <a href="#interview" style="color: var(--primary); font-weight: bold;">Apply Now &rarr;</a>
+        </div>
+
+        <!-- Job 3 -->
+        <div class="job-card">
+            <h3>Sales Agent (Outbound)</h3>
+            <p class="job-details"><i class="fas fa-map-marker-alt"></i> Hybrid | <i class="fas fa-clock"></i> Full Time</p>
+            <p>Reach out to potential clients to sell products. Excellent commission structure.</p>
+            <br>
+            <a href="#interview" style="color: var(--primary); font-weight: bold;">Apply Now &rarr;</a>
+        </div>
+    </section>
+
+    <!-- Interview Booking Section -->
+    <section id="interview" class="interview-section">
+        <h2 class="section-title" style="color: white; margin-top: 0;">Book Your Interview</h2>
+        <p style="text-align: center; margin-bottom: 2rem; color: #d1d5db;">Select a time slot below to interview with Dot K HR.</p>
+        
+        <div class="form-container">
+            <form id="interviewForm">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" placeholder="John Doe" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="john@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" placeholder="+1 234 567 890" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="position">Position Applied For</label>
+                    <select id="position">
+                        <option value="Customer Service">Customer Service Rep</option>
+                        <option value="Technical Support">Technical Support</option>
+                        <option value="Sales">Sales Agent</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Preferred Interview Date</label>
+                    <input type="date" id="date" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Additional Notes</label>
+                    <textarea id="notes" rows="3" placeholder="Any specific requirements?"></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Confirm Interview Booking</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2023 Dot K Call Center Solutions. All Rights Reserved.</p>
+        <p>123 Business Park, Tech City</p>
+    </footer>
+
+    <script>
+        // Simple script to handle form submission visually
+        document.getElementById('interviewForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const date = document.getElementById('date').value;
+            const position = document.getElementById('position').value;
+
+            alert(`Thank you, ${name}! \n\nYour interview for the position of ${position} has been requested for ${date}.\n\nWe will contact you shortly to confirm the time.`);
+            
+            // Reset form
+            this.reset();
+        });
+    </script>
+
+</body>
+</html>
